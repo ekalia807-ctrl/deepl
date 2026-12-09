@@ -1,33 +1,69 @@
+
 import pandas as pd
 
-# Membaca dataset asli
+# ==========================================
+# 1. MEMBACA DATASET ASLI
+# ==========================================
+
 df = pd.read_excel("dataset/Dry_Bean_Dataset.xlsx")
 
-print("=" * 50)
-print("PEMBERSIHAN DATA DUPLIKAT")
-print("=" * 50)
+print("=" * 60)
+print("PEMBERSIHAN DATASET DRY BEAN")
+print("=" * 60)
 
-print(f"Jumlah data awal: {len(df)}")
+print(f"\nJumlah data awal: {len(df)}")
 
-# Menghapus data duplikat identik
-df_clean = df.drop_duplicates()
+# ==========================================
+# 2. MEMERIKSA KONDISI DATA
+# ==========================================
 
-print(f"Jumlah data setelah dibersihkan: {len(df_clean)}")
-print(f"Data yang dihapus: {len(df) - len(df_clean)}")
+print("\nJumlah missing value:")
+print(df.isnull().sum().sum())
 
-# Memastikan duplikat sudah tidak ada
-print(f"Duplikat tersisa: {df_clean.duplicated().sum()}")
+print("\nJumlah duplikat seluruh baris:")
+print(df.duplicated().sum())
 
-# Memeriksa distribusi kelas setelah pembersihan
+# ==========================================
+# 3. MENGHAPUS DUPLIKAT IDENTIK
+# ==========================================
+
+df_clean = df.drop_duplicates().copy()
+
+jumlah_dihapus = len(df) - len(df_clean)
+
+print("\nHasil pembersihan:")
+print(f"Jumlah data awal       : {len(df)}")
+print(f"Jumlah data dibersihkan: {len(df_clean)}")
+print(f"Jumlah data dihapus    : {jumlah_dihapus}")
+
+# ==========================================
+# 4. VALIDASI DATASET BERSIH
+# ==========================================
+
+print("\nJumlah duplikat tersisa:")
+print(df_clean.duplicated().sum())
+
+print("\nJumlah missing value tersisa:")
+print(df_clean.isnull().sum().sum())
+
+print("\nDistribusi kelas sebelum pembersihan:")
+print(df["Class"].value_counts())
+
 print("\nDistribusi kelas setelah pembersihan:")
-
 print(df_clean["Class"].value_counts())
 
-# Menyimpan dataset bersih
+# ==========================================
+# 5. MENYIMPAN DATASET BERSIH
+# ==========================================
+
 df_clean.to_excel(
     "dataset/Dry_Bean_Cleaned.xlsx",
     index=False
 )
 
-print("\nDataset bersih berhasil disimpan!")
+print("\n" + "=" * 60)
+print("PEMBERSIHAN SELESAI")
+print("=" * 60)
+
+print("Dataset bersih berhasil disimpan.")
 print("File: dataset/Dry_Bean_Cleaned.xlsx")
